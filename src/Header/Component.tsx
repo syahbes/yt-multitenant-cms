@@ -1,9 +1,18 @@
 import { HeaderClient } from './Component.client'
-import { getCachedGlobal } from '@/utilities/getGlobals'
+import { getTenantCachedGlobal } from '@/utilities/getTenantGlobals'
 import React from 'react'
 
-export async function Header() {
-  const headerData = await getCachedGlobal('header', 1)()
+import type { Header, Tenant } from '@/payload-types'
 
-  return <HeaderClient data={headerData} />
+interface HeaderProps {
+  tenant: Tenant | null
+}
+
+export async function Header({ tenant }: HeaderProps) {
+  if (!tenant) return
+
+  const tenantId = tenant.id
+  const headerData = (await getTenantCachedGlobal('header', 1, tenantId)()) as Header
+
+  return <HeaderClient tenant={tenant} data={headerData} />
 }

@@ -104,12 +104,12 @@ export const plugins: Plugin[] = [
     collections: {
       pages: {},
       posts: {},
-      // header: {
-      //   isGlobal: true,
-      // },
-      //  footer: {
-      //   isGlobal: true,
-      // },
+      header: {
+        isGlobal: true,
+      },
+      footer: {
+        isGlobal: true,
+      },
       media: {},
     },
     userHasAccessToAllTenants: (user) => isSuperAdmin(user),
