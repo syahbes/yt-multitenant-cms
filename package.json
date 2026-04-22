@@ -23,9 +23,13 @@
   },
   "dependencies": {
     "@payloadcms/admin-bar": "3.83.0",
+    "@payloadcms/db-postgres": "3.83.0",
     "@payloadcms/live-preview-react": "3.83.0",
     "@payloadcms/next": "3.83.0",
+    "@payloadcms/payload-cloud": "^3.83.0",
+    "@payloadcms/plugin-cloud": "^3.0.2",
     "@payloadcms/plugin-form-builder": "3.83.0",
+    "@payloadcms/plugin-multi-tenant": "^3.83.0",
     "@payloadcms/plugin-nested-docs": "3.83.0",
     "@payloadcms/plugin-redirects": "3.83.0",
     "@payloadcms/plugin-search": "3.83.0",
@@ -51,8 +55,7 @@
     "react-dom": "19.2.4",
     "react-hook-form": "7.71.1",
     "sharp": "0.34.2",
-    "tailwind-merge": "^3.4.0",
-    "@payloadcms/db-postgres": "3.83.0"
+    "tailwind-merge": "^3.4.0"
   },
   "devDependencies": {
     "@eslint/eslintrc": "^3.2.0",

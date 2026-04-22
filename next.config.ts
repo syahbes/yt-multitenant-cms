@@ -46,6 +46,31 @@ const nextConfig: NextConfig = {
   },
   reactStrictMode: true,
   redirects,
+  async rewrites() {
+    return [
+      {
+        source: '/api/:path*',
+        destination: '/api/:path*',
+      },
+
+      {
+        source: '/admin/:path*',
+        destination: '/admin/:path*',
+      },
+
+      {
+        source: '/:path*',
+        destination: '/:tenant/:path*',
+
+        has: [
+          {
+            type: 'host',
+            value: '(?<tenant>.*)',
+          },
+        ],
+      },
+    ]
+  },
   turbopack: {
     root: path.resolve(dirname),
   },
